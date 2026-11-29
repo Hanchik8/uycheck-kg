@@ -454,6 +454,7 @@ COPY = {
         "excerpts_exp": "Показать фрагменты документов",
         "clear_chat": "Очистить диалог",
         "sys_runtime": "Среда выполнения RAG",
+        "sys_reconnect": "Переподключить LM Studio / API",
         "sys_llm": "Модель генерации (LLM)",
         "sys_emb": "Модель эмбеддингов",
         "sys_bench": "Качество моделей (фиксированный seed = 42)",
@@ -525,6 +526,7 @@ COPY = {
         "excerpts_exp": "View retrieved excerpts",
         "clear_chat": "Clear conversation",
         "sys_runtime": "RAG Runtime",
+        "sys_reconnect": "Reconnect LM Studio / API",
         "sys_llm": "Chat model (LLM)",
         "sys_emb": "Embedding model",
         "sys_bench": "Benchmark Metrics (fixed seed = 42)",
@@ -1073,7 +1075,14 @@ def main():
                 st.rerun()
 
     with tab3:
-        st.markdown(f"<div class='sec-eyebrow'>{t['sys_runtime']}</div>", unsafe_allow_html=True)
+        rt_head, rt_btn = st.columns([3.0, 1.2], vertical_alignment="center")
+        with rt_head:
+            st.markdown(f"<div class='sec-eyebrow' style='margin-bottom:0;'>{t['sys_runtime']}</div>", unsafe_allow_html=True)
+        with rt_btn:
+            if st.button(t["sys_reconnect"], key="reconnect_runtime_btn", use_container_width=True):
+                st.cache_resource.clear()
+                st.rerun()
+        st.markdown("<div style='height:0.45rem;'></div>", unsafe_allow_html=True)
         r1, r2 = st.columns(2)
         llm_src = "LM Studio (localhost:1234)" if rag.backend_mode == "lmstudio" else ("OpenAI-compatible API" if rag.backend_mode == "remote_api" else "Offline fallback")
         emb_src = "LM Studio (/v1/embeddings)" if rag.embed_backend == "lmstudio" else ("API /v1/embeddings" if rag.embed_backend == "api_embeddings" else "Local SentenceTransformer")
