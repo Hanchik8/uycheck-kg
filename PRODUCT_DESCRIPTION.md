@@ -1,22 +1,24 @@
-# UyCheck KG — Product Description
+# UyCheck KG: Product Overview
 
-**Team:** Nurlanov Azizkhan, Zhanybekov Nurdos, Abdilazizov Nurmukhamed  
-**Domain:** Residential Real Estate in Bishkek, Kyrgyzstan  
-**Live App:** https://uycheck-kg.streamlit.app/  
-**GitHub:** https://github.com/Hanchik8/uycheck-kg  
+Team: Nurlanov Azizkhan, Zhanybekov Nurdos, Abdilazizov Nurmukhamed  
+Domain: Residential real estate in Bishkek, Kyrgyzstan  
+Live app: https://uycheck-kg.streamlit.app/  
+GitHub: https://github.com/Hanchik8/uycheck-kg
 
-## Overview
+## Problem
 
-UyCheck KG helps apartment buyers in Bishkek check whether an asking price matches the market, flag ambiguous listing descriptions, and verify Kyrgyz Republic legal and mortgage rules before paying a deposit.
+When buying an apartment in Bishkek, it is hard to tell if an asking price on `house.kg` is fair, whether the seller's description matches reality, and what legal checks apply (for example, DDU risks, GIK mortgage eligibility, or whether apartments even get a "Red Book"). UyCheck KG puts these three checks into one app.
 
-1. **Market Price Valuation (ML):** Predicts fair market price (`USD` and `$/m²`) from 8,821 Bishkek listings (`raimbekovm/bishkek-real-estate`, CC BY 4.0) and breaks down the main price drivers via SHAP.
-2. **Listing Text Check (NLP):** Classifies renovation state from pasted Russian, Kyrgyz, or English descriptions (7,023 training texts), extracts deal signals (DDU, PSO, Tech Passport, Red Book, GIK/mortgage), and flags low-confidence or sarcastic text.
-3. **Kyrgyz Republic Legal & GIK Q&A (RAG on LM Studio):** Uses local LM Studio (`http://localhost:1234/v1`) for both embeddings and answer generation over 17 verified KR documents (GIK «Менин үйүм», Law No. 153, Housing Code No. 117, GU «Кадастр», DDU checklist, KR Tax Code), naming exact sources and refusing out-of-scope questions.
+## Core features
 
-## Tabs
+1. Market price model (ML): Estimates fair price in USD and $/m² from 8,821 Bishkek listings (`raimbekovm/bishkek-real-estate`, CC BY 4.0) and explains which features pushed the estimate up or down using SHAP.
+2. Listing text check (NLP): Reads Russian, Kyrgyz, or English ad text (trained on 7,023 listings) to guess renovation state, pull out deal tags (DDU, PSO, Tech Passport, Red Book, GIK/mortgage), and flag sarcasm, gibberish, or contradictory claims.
+3. Legal and GIK Q&A (RAG): Answers questions from 17 official Kyrgyz Republic documents (GIK "Menin Uyum", Law No. 153, Housing Code No. 117, GU Cadastre, DDU rules, KR Tax Code) using local LM Studio (`http://localhost:1234/v1`) for both embeddings and generation. Lists exact source files and refuses questions outside the documents.
 
-- **Apartment Check:** Fill apartment parameters or choose a sample listing, paste ad text, ask a question, and review the unified valuation, SHAP chart, text signals, and cited legal notes.
-- **Laws & GIK Q&A:** Ask standalone questions in Russian, Kyrgyz, or English, or ask why the latest apartment estimate came out at that price.
-- **System & Data:** Inspect active LLM/embedding runtime (LM Studio or Cloud), benchmark metrics, and dataset license.
+## App tabs
 
-*Informational assistant only — does not replace a licensed notary, official GU «Кадастр» title extract, or certified appraiser.*
+- Apartment Check: Enter apartment specs or click one of the preset examples, paste the ad text, ask a question, and get one combined summary with price estimate, SHAP chart, NLP tags, and cited KR legal notes.
+- Laws & GIK Q&A: Ask standalone legal/mortgage questions in Russian, Kyrgyz, or English, or ask why the last apartment got that price.
+- System & Data: Shows the active LLM and embedding models (LM Studio or fallback API), model benchmark table, and dataset license.
+
+Note: This tool is for reference only and does not replace a notary, an official GU Cadastre extract, or a licensed appraiser.

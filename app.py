@@ -33,7 +33,7 @@ from rag_engine import DEFAULT_LMSTUDIO_URL, KyrgyzRealEstateRAG, _lmstudio_aliv
 load_dotenv(os.path.join(ROOT_DIR, ".env"))
 
 st.set_page_config(
-    page_title="UyCheck KG — Оценка квартир в Бишкеке",
+    page_title="UyCheck KG",
     page_icon="U",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -394,9 +394,9 @@ COPY = {
         "tabs": ["Проверка квартиры", "Вопросы по законам и ГИК", "О системе"],
         "examples_hint": "Примеры для быстрого заполнения",
         "presets": [
-            ("dzhal_pso", "Джал · 2-комн · ПСО"),
-            ("center_euro", "Центр · 3-комн · Евро"),
-            ("penthouse_extreme", "Магистраль · 295 м²"),
+            ("dzhal_pso", "Джал, 2-комн, ПСО"),
+            ("center_euro", "Центр, 3-комн, евро"),
+            ("penthouse_extreme", "Магистраль, 295 м²"),
             ("tricky_sarcasm", "Сомнительный текст"),
         ],
         "sec_params": "Параметры объекта",
@@ -419,7 +419,7 @@ COPY = {
         "q_placeholder": "Например: адекватна ли цена, можно ли оформить через ГИК «Менин үйүм»?",
         "submit": "Оценить и проверить",
         "spinner_eval": "Считаем рыночную цену и сверяем документы КР...",
-        "err_title": "Проверьте введённые параметры — расчёт остановлен:",
+        "err_title": "Проверьте введённые параметры:",
         "kpi_fair": "Рыночная оценка",
         "kpi_asking": "Цена продавца",
         "kpi_no_asking": "Не указана",
@@ -441,7 +441,7 @@ COPY = {
         "sources_exp": "Использованные фрагменты документов КР",
         "official_src": "Официальный источник",
         "chat_head": "Законы КР, ГУ «Кадастр» и ипотека ГИК",
-        "chat_sub": "Ответы строятся строго по 17 официальным документам Кыргызстана. Если факта нет в базе — ассистент скажет об этом прямо.",
+        "chat_sub": "Ответы берутся из 17 документов КР (ГИК, Кадастр, ЖК, Налоговый кодекс). Если данных нет в базе, ассистент так и скажет.",
         "chat_samples": [
             ("Ставки ГИК «Менин үйүм»", "Какие ставки и условия по ипотеке ГИК «Менин үйүм» для бюджетников и частного сектора?"),
             ("Батирге Кызыл китеп?", "Бишкекте батирге Кызыл китеп берилеби? Кандай документтер керек?"),
@@ -458,7 +458,7 @@ COPY = {
         "sys_llm": "Модель генерации (LLM)",
         "sys_emb": "Модель эмбеддингов",
         "sys_bench": "Качество моделей (фиксированный seed = 42)",
-        "sys_ml_head": "Оценка стоимости квартир Бишкека — {clean:,} проверенных объявлений из {raw:,}",
+        "sys_ml_head": "Модель оценки квартир Бишкека ({clean:,} проверенных объявлений из {raw:,})",
         "sys_nlp_head": "Анализ текстов объявлений ({n:,} описаний) и база документов",
     },
     "en": {
@@ -466,9 +466,9 @@ COPY = {
         "tabs": ["Apartment Check", "Laws & GIK Q&A", "System & Data"],
         "examples_hint": "Sample listings",
         "presets": [
-            ("dzhal_pso", "Dzhal · 2-room · Shell"),
-            ("center_euro", "Center · 3-room · Euro"),
-            ("penthouse_extreme", "Magistral · 295 m²"),
+            ("dzhal_pso", "Dzhal, 2-room, PSO"),
+            ("center_euro", "Center, 3-room, Euro"),
+            ("penthouse_extreme", "Magistral, 295 m²"),
             ("tricky_sarcasm", "Suspicious listing"),
         ],
         "sec_params": "Property details",
@@ -530,7 +530,7 @@ COPY = {
         "sys_llm": "Chat model (LLM)",
         "sys_emb": "Embedding model",
         "sys_bench": "Benchmark Metrics (fixed seed = 42)",
-        "sys_ml_head": "Bishkek Apartment Price Model — {clean:,} verified listings from {raw:,}",
+        "sys_ml_head": "Bishkek Apartment Price Model ({clean:,} cleaned listings out of {raw:,})",
         "sys_nlp_head": "Listing Text Classifier ({n:,} descriptions) & Document Corpus",
     },
 }

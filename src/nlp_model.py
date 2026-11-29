@@ -234,7 +234,7 @@ class ListingNLPAnalyzer:
             reasons.append("Низкое сходство с реальными объявлениями Бишкека." if ru else "Low semantic similarity to Bishkek apartment listings.")
         if top_prob < self.conf_threshold or entropy > 0.78:
             low_conf = True
-            reasons.append("Описание неоднозначно — модель не уверена в состоянии ремонта." if ru else "Description is ambiguous — below confidence threshold.")
+            reasons.append("По описанию сложно уверенно определить состояние ремонта." if ru else "Not enough clear cues to determine the renovation state.")
 
         top_probs = {
             disp_map.get(c, c): round(float(p), 3)

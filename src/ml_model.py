@@ -220,8 +220,8 @@ def validate_apartment_input(payload: Dict[str, Any], lang: str = "en") -> Tuple
         errors.append(f"Площадь ({area} м²) превышает допустимый предел для квартир (до 600 м²)." if ru else f"Apartment area ({area} m²) exceeds valid residential apartment range (max 600 m²).")
     elif area >= 220 or area <= 18:
         warnings_list.append(
-            f"Нестандартная площадь ({area:.0f} м²): оценка относится к редкому сегменту рынка."
-            if ru else f"Extreme but valid apartment size ({area:.0f} m²): estimate reflects tail market segment."
+            f"Нестандартная площадь ({area:.0f} м²): в базе мало похожих квартир, погрешность оценки выше обычной."
+            if ru else f"Unusual apartment size ({area:.0f} m²): few comparable listings in the dataset, so variance is higher."
         )
 
     if rooms is None:

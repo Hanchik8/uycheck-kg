@@ -6,11 +6,11 @@ with open(os.path.join(ROOT, "tests", "rag_eval_20_results.json"), encoding="utf
     data = json.load(f)
 
 lines = [
-    "# UyCheck KG — 20-Question RAG Evaluation Report",
+    "# RAG Evaluation Results (20 Questions)",
     "",
-    f"**Score:** **{data['passed']} / {data['total']} ({data['accuracy_pct']}%)**  ",
-    "**Corpus:** 17 official Kyrgyz Republic documents (GIK KR, Law No. 153, Housing Code No. 117, GU Cadastre, DDU, KR Tax Code)  ",
-    "**Languages:** Russian (14), English (4), Kyrgyz (2) — including 2 out-of-scope refusal cases.",
+    f"Score: {data['passed']}/{data['total']} ({data['accuracy_pct']}%)",
+    "",
+    "Corpus: 17 Kyrgyz Republic real estate documents (GIK KR, Law No. 153, Housing Code No. 117, GU Cadastre, DDU, KR Tax Code). Languages: 14 Russian, 4 English, 2 Kyrgyz, including 2 out-of-scope refusal checks.",
     "",
     "| # | Lang | Scope | Result | Question | Retrieved Sources |",
     "|---|------|-------|--------|----------|-------------------|",
@@ -18,9 +18,9 @@ lines = [
 for r in data["results"]:
     scope = "In-doc" if r["in_scope"] else "Out-of-doc"
     res = "PASS" if r["passed"] else "FAIL"
-    srcs = ", ".join(r["sources"]) if r["sources"] else "Refused (I don't know)"
+    srcs = ", ".join(r["sources"]) if r["sources"] else "Refused (not in docs)"
     q = r["question"].replace("|", "/")
-    lines.append(f"| {r['id']} | {r['language'].upper()} | {scope} | **{res}** | {q} | {srcs} |")
+    lines.append(f"| {r['id']} | {r['language'].upper()} | {scope} | {res} | {q} | {srcs} |")
 
 out_path = os.path.join(ROOT, "RAG_TEST_RESULTS.md")
 with open(out_path, "w", encoding="utf-8") as f:

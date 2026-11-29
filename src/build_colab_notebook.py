@@ -7,13 +7,13 @@ os.makedirs(os.path.dirname(OUT_NB), exist_ok=True)
 
 nb = nbf.v4.new_notebook()
 cells = [
-    nbf.v4.new_markdown_cell("""# UyCheck KG — Reproducible Pipeline
+    nbf.v4.new_markdown_cell("""# UyCheck KG Pipeline
 
 Team: Nurlanov Azizkhan, Zhanybekov Nurdos, Abdilazizov Nurmukhamed  
 Course: Generative AI (Fall 2026), Ala-Too International University  
 Seed: `42`
 
-Covers data cleaning, LightGBM + CatBoost price regression with SHAP, multilingual NLP listing classification, and local LM Studio RAG (`http://localhost:1234/v1` for both LLM completions and embeddings).
+Data cleaning, LightGBM + CatBoost price regression with SHAP, Russian/Kyrgyz listing text classification, and local LM Studio RAG (`http://localhost:1234/v1` for both completions and embeddings).
 """),
     nbf.v4.new_code_cell("""import json, os, sys, urllib.request, warnings
 import numpy as np
