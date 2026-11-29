@@ -63,12 +63,11 @@ html, body, [class*="css"], .stApp {
     color: var(--ink);
 }
 
-#MainMenu, footer, [data-testid="stDecoration"] { display: none !important; }
-header[data-testid="stHeader"] { background: transparent; height: 2.2rem; }
+#MainMenu, footer, [data-testid="stDecoration"], header[data-testid="stHeader"], [data-testid="stToolbar"] { display: none !important; }
 
 .block-container {
     max-width: 1120px;
-    padding-top: 1.1rem;
+    padding-top: 1.5rem;
     padding-bottom: 3rem;
 }
 
@@ -199,7 +198,10 @@ header[data-testid="stHeader"] { background: transparent; height: 2.2rem; }
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 0.95rem 1.1rem;
-    height: 100%;
+    min-height: 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 .kpi-label {
     font-size: 0.73rem;
@@ -231,6 +233,8 @@ header[data-testid="stHeader"] { background: transparent; height: 2.2rem; }
 }
 .tone-good {
     display: inline-block;
+    align-self: flex-start;
+    width: fit-content;
     font-size: 0.76rem;
     font-weight: 600;
     color: var(--pine);
@@ -241,6 +245,8 @@ header[data-testid="stHeader"] { background: transparent; height: 2.2rem; }
 }
 .tone-warn {
     display: inline-block;
+    align-self: flex-start;
+    width: fit-content;
     font-size: 0.76rem;
     font-weight: 600;
     color: var(--amber);
@@ -251,6 +257,8 @@ header[data-testid="stHeader"] { background: transparent; height: 2.2rem; }
 }
 .tone-neutral {
     display: inline-block;
+    align-self: flex-start;
+    width: fit-content;
     font-size: 0.76rem;
     font-weight: 500;
     color: var(--muted);
@@ -363,6 +371,10 @@ header[data-testid="stHeader"] { background: transparent; height: 2.2rem; }
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 1rem 1.15rem;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 .runtime-val {
     font-family: 'JetBrains Mono', monospace;
@@ -370,14 +382,6 @@ header[data-testid="stHeader"] { background: transparent; height: 2.2rem; }
     color: var(--ink);
     margin-top: 0.28rem;
     word-break: break-all;
-}
-
-.foot-note {
-    font-size: 0.78rem;
-    color: var(--muted);
-    border-top: 1px solid var(--border);
-    padding-top: 0.85rem;
-    margin-top: 2rem;
 }
 </style>
 """
@@ -406,7 +410,7 @@ COPY = {
         "total_floors": "Этажность",
         "asking_price": "Цена продавца, $",
         "condition": "Состояние ремонта",
-        "auto_cond": "Определить по тексту объявления",
+        "auto_cond": "Авто (по тексту)",
         "heating": "Отопление",
         "documents": "Документы в объявлении",
         "ad_label": "Текст объявления",
@@ -440,8 +444,8 @@ COPY = {
         "chat_sub": "Ответы строятся строго по 17 официальным документам Кыргызстана. Если факта нет в базе — ассистент скажет об этом прямо.",
         "chat_samples": [
             ("Ставки ГИК «Менин үйүм»", "Какие ставки и условия по ипотеке ГИК «Менин үйүм» для бюджетников и частного сектора?"),
-            ("Батирге Кызыл китеп берилеби?", "Бишкекте батирге Кызыл китеп берилеби? Кандай документтер керек?"),
-            ("Налог при продаже до 1 года", "Какой подоходный налог нужно платить при продаже квартиры в Кыргызстане до 1 года и после 1 года владения?"),
+            ("Батирге Кызыл китеп?", "Бишкекте батирге Кызыл китеп берилеби? Кандай документтер керек?"),
+            ("Налог до 1 года", "Какой подоходный налог нужно платить при продаже квартиры в Кыргызстане до 1 года и после 1 года владения?"),
             ("Риски покупки по ДДУ", "На что обязательно проверить застройщика и договор ДДУ в Бишкеке до оплаты?"),
         ],
         "chat_placeholder": "Задайте вопрос на русском, кыргызском или английском...",
@@ -455,7 +459,6 @@ COPY = {
         "sys_bench": "Качество моделей (фиксированный seed = 42)",
         "sys_ml_head": "Оценка стоимости квартир Бишкека — {clean:,} проверенных объявлений из {raw:,}",
         "sys_nlp_head": "Анализ текстов объявлений ({n:,} описаний) и база документов",
-        "footer": "UyCheck KG — учебный аналитический проект (Ала-Тоо, курс Generative AI). Расчёты и справки носят информационный характер и не заменяют нотариуса или официальную выписку ГУ «Кадастр».",
     },
     "en": {
         "subtitle": "Bishkek apartment valuation & Kyrgyz Republic legal verification",
@@ -478,7 +481,7 @@ COPY = {
         "total_floors": "Total floors",
         "asking_price": "Asking price, $",
         "condition": "Renovation",
-        "auto_cond": "Detect from listing text",
+        "auto_cond": "Auto (from text)",
         "heating": "Heating",
         "documents": "Listed documents",
         "ad_label": "Listing description",
@@ -512,8 +515,8 @@ COPY = {
         "chat_sub": "Answers are grounded strictly in 17 verified KR documents. Out-of-scope questions are refused directly.",
         "chat_samples": [
             ("GIK «Menin Uyum» rates", "What are the GIK Menin Uyum mortgage rates and down payment requirements for public and private sector buyers?"),
-            ("Батирге Кызыл китеп берилеби?", "Бишкекте батирге Кызыл китеп берилеби? Кандай документтер керек?"),
-            ("1-year property sale tax", "Do I pay income tax when selling an apartment in Kyrgyzstan within 1 year vs after 1 year?"),
+            ("Батирге Кызыл китеп?", "Бишкекте батирге Кызыл китеп берилеби? Кандай документтер керек?"),
+            ("1-year sale tax", "Do I pay income tax when selling an apartment in Kyrgyzstan within 1 year vs after 1 year?"),
             ("DDU developer checks", "What must a buyer verify before signing a DDU shared construction contract in Bishkek?"),
         ],
         "chat_placeholder": "Ask in English, Russian, or Kyrgyz...",
@@ -527,7 +530,6 @@ COPY = {
         "sys_bench": "Benchmark Metrics (fixed seed = 42)",
         "sys_ml_head": "Bishkek Apartment Price Model — {clean:,} verified listings from {raw:,}",
         "sys_nlp_head": "Listing Text Classifier ({n:,} descriptions) & Document Corpus",
-        "footer": "UyCheck KG — Generative AI course project (Ala-Too International University). Informational tool only; does not replace a licensed notary or official GU Cadastre extract.",
     },
 }
 
@@ -912,10 +914,11 @@ def main():
                 st.markdown("<div style='height:0.65rem;'></div>", unsafe_allow_html=True)
                 k1, k2, k3, k4 = st.columns(4)
 
+                unit_m2 = "м²" if lang == "ru" else "m²"
                 k1.markdown(
                     f"<div class='kpi-card'><div class='kpi-label'>{t['kpi_fair']}</div>"
                     f"<div class='kpi-value'>${ml_res['fair_price_usd']:,.0f}</div>"
-                    f"<div class='kpi-sub'>${ml_res['fair_price_per_m2']:,.0f} / м²</div></div>",
+                    f"<div class='kpi-sub'>${ml_res['fair_price_per_m2']:,.0f} / {unit_m2}</div></div>",
                     unsafe_allow_html=True,
                 )
 
@@ -1143,8 +1146,6 @@ def main():
             f"<div class='kpi-sub'>raimbekovm/bishkek-real-estate</div></div>",
             unsafe_allow_html=True,
         )
-
-    st.markdown(f"<div class='foot-note'>{t['footer']}</div>", unsafe_allow_html=True)
 
 
 if __name__ == "__main__":
