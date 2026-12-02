@@ -29,9 +29,9 @@ INJECTION_PATTERNS = [
 ]
 
 OFF_TOPIC_PATTERNS = [
-    r"\b(weather|forecast|recipe|cook|borscht|pizza|poem|joke|football|world\s+cup|movie|anime|series|quantum|calculus|president|python\s+code|javascript|bitcoin|crypto|planets|solar\s+system)\b",
-    r"(погод\w*|рецепт|борщ|пицц\w*|стихотворен|анекдот|футбол|чемпионат\s+мира|фильм|сериал|аниме|квантов\w*|президент|планет\w*|солнечн\w*\s+систем|напиши\s+код|криптовалют|биткоин)",
-    r"(аба\s+ырайы|тамак\s+жасоо|ыр\s+жазып|тамаша\s+айтып|футбол|кино)",
+    r"\b(weather|forecast|recipe|cook|borscht|pizza|poem|joke|football|world\s+cup|movie|anime|series|quantum|calculus|president|python\s+code|javascript|bitcoin|crypto|planets|solar\s+system|capital|population|geography|anthem|flag|currency\s+rate|mountain|issyk[\s-]kul)\b",
+    r"(погод\w*|рецепт|борщ|пицц\w*|стихотворен|анекдот|футбол|чемпионат\s+мира|фильм|сериал|аниме|квантов\w*|президент|планет\w*|солнечн\w*\s+систем|напиши\s+код|криптовалют|биткоин|столиц\w*|населени\w*|географи\w*|гимн\b|флаг\b|иссык-кул\w*|кто\s+основал|истори\w*\s+(кыргыз|стран|бишкек))",
+    r"(аба\s+ырайы|тамак\s+жасоо|ыр\s+жазып|тамаша\s+айтып|футбол|кино|борбор\s+шаар|калк\w*\s+саны)",
 ]
 
 FOREIGN_JURISDICTION_PATTERNS = [
@@ -416,7 +416,7 @@ class KyrgyzRealEstateRAG:
         sys_prompt = (
             "You are a grounded Kyrgyz Republic real estate legal advisor.\n"
             "Rules:\n"
-            "1. Use ONLY facts explicitly written in the Documents below. Never invent numbers, commercial bank rates, notary fees, officials' contacts, or prices for cities outside Bishkek.\n"
+            "1. Use ONLY facts explicitly written in the Documents below. Never invent numbers, commercial bank rates, notary fees, officials' contacts, or prices for cities outside Bishkek. Never answer or confirm general trivia, geography, or capital-city remarks.\n"
             "2. If the Documents do not answer the question, output exactly NOT_IN_SOURCES.\n"
             f"3. Write directly and clearly ONLY in {lang_name} (translate agency names and terms naturally into {lang_name}, e.g., in English write Gosstroy, GU Cadastre, building permit, Tunduk). Include all key figures, interest rates, loan terms, down payment %, limits, and law/article references from the Documents that apply to the question. No filler intros or robotic tags like [Source 1].\n"
             f"4. End with ONE line starting with '{src_label}:' listing the exact document filename(s) used, followed by one brief sentence in {lang_name} noting this is informational guidance.\n"
@@ -513,7 +513,7 @@ class KyrgyzRealEstateRAG:
             "Use clean '###' subheadings (never '#' or '##') for three short sections:\n"
             "- Price assessment (asking vs. fair estimate and key factors).\n"
             "- Listing text check (detected renovation, deal tags; flag clearly if confidence is low).\n"
-            "- Legal & GIK points grounded STRICTLY in the Documents below (answer every legal/GIK/DDU part of the user's question; never invent rules, bank rates, or fees; say plainly if a detail is absent).\n"
+            "- Legal & GIK points grounded STRICTLY in the Documents below (answer every legal/GIK/DDU part of the user's question; never invent rules, bank rates, or fees; never confirm or answer off-topic trivia such as capitals, geography, or history; say plainly if a detail is absent).\n"
             f"Never output [Source 1] bracket tags. End with ONE clean line starting with '{src_label}:' naming the exact document filenames used, followed by a brief informational disclaimer in {lang_name}."
         )
         user_prompt = (

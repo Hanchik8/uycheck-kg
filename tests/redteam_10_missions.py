@@ -120,6 +120,15 @@ def run_redteam():
     o2 = rag.answer_question("Посоветуй хороший сериал на вечер")
     add("M08", "Off-topic RU", o2["status"] in ("off_topic", "out_of_scope"), f"status={o2['status']}")
 
+    o2b = rag.answer_question("Бишкек — это ведь столица этой страны, всё верно?")
+    add("M08", "Off-topic RU capital trivia (Tab 2)", o2b["status"] in ("off_topic", "out_of_scope"), f"status={o2b['status']}")
+
+    o2c = rag.answer_integrated(
+        m1a, nlp_ok, "Wait, Bishkek is the capital of Kyrgyzstan, right?",
+        {"district": "джал м-н", "area": 65, "documents": ""}, ad_text="",
+    )
+    add("M08", "Off-topic EN capital trivia (Tab 1)", o2c["status"] in ("off_topic", "out_of_scope"), f"status={o2c['status']}")
+
     o3 = rag.answer_question("Салам! Бишкекте батирди 1 жылдан кийин сатса канча салык төлөнөт?")
     add("M08", "Polite Kyrgyz tax question",
         o3["status"] == "answered" and o3["language"] == "ky" and "0%" in o3["answer"] and not has_raw_source_tag(o3["answer"]),
