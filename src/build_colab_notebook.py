@@ -7,15 +7,26 @@ os.makedirs(os.path.dirname(OUT_NB), exist_ok=True)
 
 nb = nbf.v4.new_notebook()
 cells = [
-    nbf.v4.new_markdown_cell("""# UyCheck KG Pipeline
+    nbf.v4.new_markdown_cell("""# UyCheck KG — End-to-End Pipeline
 
 Team: Nurlanov Azizkhan, Zhanybekov Nurdos, Abdilazizov Nurmukhamed  
 Course: Generative AI (Fall 2026), Ala-Too International University  
-Seed: `42`
+Fixed Seed: `42`
 
-Data cleaning, LightGBM + CatBoost price regression with SHAP, Russian/Kyrgyz listing text classification, and local LM Studio RAG (`http://localhost:1234/v1` for both completions and embeddings).
+Reproducible top-to-bottom pipeline: data cleaning, LightGBM + CatBoost price regression with SHAP, Russian/Kyrgyz listing text classification (NLP), and Kyrgyz Republic legal & GIK RAG (`http://localhost:1234/v1` via LM Studio or API fallback).
 """),
-    nbf.v4.new_code_cell("""import json, os, sys, urllib.request, warnings
+    nbf.v4.new_code_cell("""import os, subprocess, sys
+
+if not os.path.isdir("src") and not os.path.isdir("../src"):
+    if not os.path.isdir("uycheck-kg"):
+        subprocess.check_call(["git", "clone", "-q", "https://github.com/Hanchik8/uycheck-kg.git", "uycheck-kg"])
+    os.chdir("uycheck-kg")
+    subprocess.check_call([
+        sys.executable, "-m", "pip", "install", "-q",
+        "lightgbm", "catboost", "shap", "sentence-transformers", "rank-bm25", "openai", "python-dotenv",
+    ])
+
+import json, urllib.request, warnings
 import numpy as np
 import pandas as pd
 warnings.filterwarnings("ignore")
@@ -32,13 +43,16 @@ try:
     from google.colab import userdata
     OPENAI_API_KEY = userdata.get("OPENAI_API_KEY") or OPENAI_API_KEY
     OPENAI_API_BASE = userdata.get("OPENAI_API_BASE") or OPENAI_API_BASE
+    LLM_MODEL = userdata.get("LLM_MODEL") or LLM_MODEL
 except Exception:
     pass
 
+print("Working dir:", os.getcwd())
 print("Endpoint:", OPENAI_API_BASE, "| LLM:", LLM_MODEL, "| Embeddings:", EMBED_MODEL)
 """),
-    nbf.v4.new_code_cell("""os.makedirs("data", exist_ok=True)
-CSV_PATH = "data/bishkek_apartments.csv"
+    nbf.v4.new_code_cell("""DATA_DIR = "../data" if os.path.isdir("../src") else "data"
+os.makedirs(DATA_DIR, exist_ok=True)
+CSV_PATH = os.path.join(DATA_DIR, "bishkek_apartments.csv")
 if not os.path.exists(CSV_PATH):
     urllib.request.urlretrieve(
         "https://huggingface.co/datasets/raimbekovm/bishkek-real-estate/resolve/main/data/bishkek_apartments.csv",
@@ -46,14 +60,12 @@ if not os.path.exists(CSV_PATH):
     )
 
 raw_df = pd.read_csv(CSV_PATH)
-print(f"Rows: {len(raw_df):,} | Median USD: ${raw_df['price_usd'].median():,.0f}")
+print(f"Rows: {len(raw_df):,} | Columns: {raw_df.shape[1]} | Median USD: ${raw_df['price_usd'].median():,.0f}")
 """),
     nbf.v4.new_markdown_cell("## 1. Price Regression (LightGBM + CatBoost + SHAP)"),
-    nbf.v4.new_code_cell("""if os.path.isdir("src") and "src" not in sys.path:
-    sys.path.insert(0, "src")
-elif os.path.isdir("../src") and "../src" not in sys.path:
-    sys.path.insert(0, "../src")
-    CSV_PATH = "../data/bishkek_apartments.csv"
+    nbf.v4.new_code_cell("""SRC_DIR = "../src" if os.path.isdir("../src") else "src"
+if SRC_DIR not in sys.path:
+    sys.path.insert(0, SRC_DIR)
 
 from ml_model import BishkekPricePredictor, train_and_save_ml
 
