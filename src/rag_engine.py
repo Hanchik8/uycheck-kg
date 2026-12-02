@@ -198,8 +198,8 @@ class KyrgyzRealEstateRAG:
             req_emb = embed_model or os.getenv("EMBED_MODEL") or "auto"
 
         self.is_local_lmstudio = any(h in self.api_base.lower() for h in ("localhost", "127.0.0.1"))
-        req_timeout = 180.0 if self.is_local_lmstudio else 60.0
-        self.client = OpenAI(base_url=self.api_base, api_key=self.api_key, timeout=req_timeout) if self.api_key else None
+        req_timeout = 180.0 if self.is_local_lmstudio else 25.0
+        self.client = OpenAI(base_url=self.api_base, api_key=self.api_key, timeout=req_timeout, max_retries=0) if self.api_key else None
         self.fallback_models: List[str] = []
         self.llm_model, self.embed_model = self._resolve_models(req_llm, req_emb)
 
