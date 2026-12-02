@@ -496,9 +496,10 @@ class KyrgyzRealEstateRAG:
             + f"Main factors: {drivers_txt}."
         )
         if nlp_result:
+            conf_note = "LOW CONFIDENCE / UNRELIABLE" if nlp_result["low_confidence"] else "reliable"
             nlp_summary = (
                 f"Condition from text: {nlp_result['display_condition']} "
-                f"(confidence {nlp_result['confidence']:.2f}, low_confidence={nlp_result['low_confidence']}). "
+                f"(confidence {nlp_result['confidence']:.0%}, {conf_note}). "
                 f"Tags: {', '.join(nlp_result['signals']) if nlp_result['signals'] else 'none'}. "
                 f"Note: {nlp_result['reason']}"
             )

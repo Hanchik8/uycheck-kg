@@ -603,6 +603,10 @@ PRESETS = {
 }
 
 
+def _safe_md(text: str) -> str:
+    return re.sub(r"(?<!\\)\$", r"\\$", text or "")
+
+
 def _get_secret(key: str, default: str = "") -> str:
     try:
         if key in st.secrets:
@@ -973,7 +977,7 @@ def main():
 
                 st.markdown(f"<div style='height:0.9rem;'></div><div class='sec-eyebrow'>{t['sec_brief']}</div>", unsafe_allow_html=True)
                 with st.container(border=True):
-                    st.markdown(rag_res["answer"])
+                    st.markdown(_safe_md(rag_res["answer"]))
 
                 st.markdown("<div style='height:0.8rem;'></div>", unsafe_allow_html=True)
                 dcol1, dcol2 = st.columns([1.22, 0.95], gap="large")
@@ -1040,7 +1044,7 @@ def main():
         for turn in st.session_state.chat_history:
             avatar = ":material/person:" if turn["role"] == "user" else ":material/home_work:"
             with st.chat_message(turn["role"], avatar=avatar):
-                st.markdown(turn["content"])
+                st.markdown(_safe_md(turn["content"]))
                 if turn.get("sources"):
                     st.caption(f"{t['sources_cap']}: " + " · ".join(turn["sources"][:3]))
                 if turn.get("retrieved"):
